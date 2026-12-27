@@ -81,7 +81,7 @@ The Vault setup script uploads all process environment variables other than thos
 | R054 | `micap_infra/environment_services/docker-compose.yaml` | 49-92 | Airflow common interpolation and environment | Compose common image, variables, volumes, and user mapping |
 | R055 | `micap_infra/environment_services/docker-compose.yaml` | 93-497 | service environment/interpolation | Per-service configuration names, defaults, endpoints, and exposed ports |
 | R056 | `micap_infra/environment_services/.env`; `source/lib/ai/meetings/.env` | 1-4; 1-2 | environment variable names | Config key names only; secret values are intentionally excluded |
-| R057 | `micap_infra/environment_setup/vault/setup_vault.py` | 18-22; 85-98; 135-160; 182-222 | dotenv/env lookup and Vault setup | Vault variables, defaults, credential-name use, and upload filtering; values omitted |
+| R057 | `micap_infra/environment_setup/vault/setup_vault.py` | 18-22, 85-98, 135-160, 182-222 | dotenv/env lookup and Vault setup | Vault variables, defaults, credential-name use, and upload filtering; values omitted |
 | R058 | `source/micap_runtime/dynamic_import_lib.py` | 28-50 | Docker detection and Mongo URI setup | Host selection, Mongo database/collection, and connection setup; credential values omitted |
 | R059 | `pyproject.toml` | 1-46 | project and dependency groups | Python requirement, runtime packages, optional AI constraints, and dev packages |
 | R060 | `pytest.ini`; `ruff.toml` | 1-3; 1-34 | test and lint configuration | Pytest and Ruff settings |
@@ -89,7 +89,7 @@ The Vault setup script uploads all process environment variables other than thos
 | R062 | `jupyter_server_config.py`; `ipython_kernel_config.py` | 1-1,874; 1-39 | Jupyter and IPython configuration | Notebook/kernel configuration; Docker copies these files into the terminal image |
 | R063 | `source/lib/ibkr/positions.py`; `source/examples/ibkr/client.py`; `source/lib/market_data/crypto/derebit/api.py`; `source/lib/derived_data/asx/get_rate_tracker.py`; `source/lib/market_data/rba/ir_fut.py`; `source/lib/market_data/ecb/fx_api.py`; `source/examples/crewai/scrape_website.py` | 1-158; 1-1,854; 1-155; 1-12; 1-22; 1-18; 1-11 | external request endpoints | External data, broker, and example HTTP calls; only service names are recorded |
 | R064 | `source/lib/ai/meetings/main.py`; `source/lib/ai/meetings/agents.py`; `source/lib/ai/meetings/tasks.py` | 1-55; 1-68; 1-86 | dotenv and AI agent setup | Meetings startup loads dotenv and invokes configured AI/agent code |
-| R065 | `micap_infra/environment_services/docker-compose.yaml` | 23-29; 49-53 | `AIRFLOW_IMAGE_NAME` comment and interpolation | The documented image default and actual interpolation default differ |
+| R065 | `micap_infra/environment_services/docker-compose.yaml` | 23-29, 49-53 | `AIRFLOW_IMAGE_NAME` comment and interpolation | The documented image default and actual interpolation default differ |
 | R066 | `source/jobs/reports/net_worth/email_current_net_worth.py` | 15-20 | `main` | Current entrypoint only logs job start; no mail call |
 | R067 | `source/lib/market_data/rba/ir_fut.py`; `source/lib/derived_data/asx/get_rate_tracker.py` | 1-22; 1-12 | malformed Python module and top-level `fetch` call | RBA file has a syntax error; ASX-derived file invokes a name not defined in the module |
 | R068 | `source/lib/market_data/crypto/derebit/api.py` | 1-155 | module syntax | Contains external request code but fails Python parsing at line 65 |
