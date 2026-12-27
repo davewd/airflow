@@ -1,0 +1,659 @@
+source_commit: "76dc56d7b84dc4cfd8a41db3d08c17b89aae5210"
+documents:
+  - inventory.md
+  - 02-entry-points.md
+  - 05-containers.md
+  - 06-config.md
+  - 03-flows.md
+  - 04-components.md
+  - 01-overview.md
+  - 07-coupling.md
+  - 08-gaps.md
+  - architecture.yaml
+
+entry_points:
+  - id: EP-CLI-RUNNER
+    name: Python runner CLI
+    components: [C-RUNTIME-RUNNER, C-RUNTIME-IMPORTER]
+    containers: [CT-RUNTIME, CT-MONGODB]
+    source_refs: [R006]
+  - id: EP-SHELL-RUN
+    name: Shell runtime wrapper
+    components: [C-STACK, C-RUNTIME-RUNNER]
+    containers: [CT-RUNTIME]
+    source_refs: [R007]
+  - id: EP-IMAGE-RUNTIME
+    name: Runtime image command
+    components: [C-RUNTIME-RUNNER]
+    containers: [CT-RUNTIME]
+    source_refs: [R010]
+  - id: EP-IMAGE-TERMINAL
+    name: Terminal image command
+    components: [C-NOTEBOOK-CONFIG]
+    containers: [CT-TERMINAL]
+    source_refs: [R010]
+  - id: EP-INFRA-BUILD
+    name: Image build script
+    components: [C-STACK]
+    containers: [CT-RUNTIME, CT-TERMINAL]
+    source_refs: [R008]
+  - id: EP-INFRA-START
+    name: Infrastructure start script
+    components: [C-STACK]
+    containers:
+      - CT-RUNTIME
+      - CT-TERMINAL
+      - CT-KAFKA-CONNECT
+      - CT-POSTGRES
+      - CT-VAULT
+      - CT-REDIS
+      - CT-AIRFLOW-WEBSERVER
+      - CT-AIRFLOW-SCHEDULER
+      - CT-AIRFLOW-WORKER
+      - CT-AIRFLOW-TRIGGERER
+      - CT-AIRFLOW-INIT
+      - CT-AIRFLOW-CLI
+      - CT-FLOWER
+      - CT-GITSYNC
+      - CT-MONGODB
+      - CT-MONGO-EXPRESS
+      - CT-ZOOKEEPER
+      - CT-KAFKA-BROKER
+      - CT-KAFKA-CONNECT-SVC
+      - CT-DOZZLE
+      - CT-DOCKER-PROXY
+      - CT-QUESTDB
+    source_refs: [R009, R011]
+  - id: EP-INFRA-STOP
+    name: Infrastructure stop script
+    components: [C-STACK]
+    containers:
+      - CT-POSTGRES
+      - CT-VAULT
+      - CT-REDIS
+      - CT-AIRFLOW-WEBSERVER
+      - CT-AIRFLOW-SCHEDULER
+      - CT-AIRFLOW-WORKER
+      - CT-AIRFLOW-TRIGGERER
+      - CT-AIRFLOW-INIT
+      - CT-AIRFLOW-CLI
+      - CT-FLOWER
+      - CT-GITSYNC
+      - CT-MONGODB
+      - CT-MONGO-EXPRESS
+      - CT-ZOOKEEPER
+      - CT-KAFKA-BROKER
+      - CT-KAFKA-CONNECT-SVC
+      - CT-DOZZLE
+      - CT-DOCKER-PROXY
+      - CT-QUESTDB
+    source_refs: [R009, R011]
+  - id: EP-COMPOSE-SERVICES
+    name: Compose service declarations
+    components: [C-STACK, C-AIRFLOW-DAG-CODE]
+    containers:
+      - CT-KAFKA-CONNECT
+      - CT-POSTGRES
+      - CT-VAULT
+      - CT-REDIS
+      - CT-AIRFLOW-WEBSERVER
+      - CT-AIRFLOW-SCHEDULER
+      - CT-AIRFLOW-WORKER
+      - CT-AIRFLOW-TRIGGERER
+      - CT-AIRFLOW-INIT
+      - CT-AIRFLOW-CLI
+      - CT-FLOWER
+      - CT-GITSYNC
+      - CT-MONGODB
+      - CT-MONGO-EXPRESS
+      - CT-ZOOKEEPER
+      - CT-KAFKA-BROKER
+      - CT-KAFKA-CONNECT-SVC
+      - CT-DOZZLE
+      - CT-DOCKER-PROXY
+      - CT-QUESTDB
+    source_refs: [R011]
+  - id: EP-VAULT-SETUP
+    name: Vault setup script
+    components: [C-VAULT-SETUP]
+    containers: [CT-VAULT]
+    source_refs: [R012]
+  - id: EP-RELEASE-CODEBASE
+    name: Python codebase publisher
+    components: [C-PUBLISHER]
+    containers: [CT-MONGODB]
+    source_refs: [R013]
+  - id: EP-ECB-DEMO
+    name: Legacy-named ECB demo
+    components: [C-LEGACY-ECB, C-MARKET-ECB]
+    containers: []
+    source_refs: [R014]
+  - id: EP-TEMPLATE
+    name: Template demo
+    components: [C-TEMPLATE]
+    containers: []
+    source_refs: [R015]
+  - id: EP-IP-SCAN
+    name: Network scan CLI
+    components: [C-NETWORK]
+    containers: []
+    source_refs: [R016]
+  - id: EP-OFX-CONVERT
+    name: OFX transaction converter
+    components: [C-OFX-CONVERTER]
+    containers: []
+    source_refs: [R017]
+  - id: EP-IBKR-POSITIONS
+    name: Position report
+    components: [C-IBKR-POSITIONS, C-IBKR-CLIENT]
+    containers: []
+    source_refs: [R018]
+  - id: EP-IBKR-EXAMPLE
+    name: Broker example
+    components: [C-IBKR-EXAMPLE, C-IBKR-CLIENT, C-IBKR-POSITIONS]
+    containers: []
+    source_refs: [R019]
+  - id: EP-TRIP-TEAM
+    name: AI trip-planning script
+    components: [C-AI-TRIP, C-AI-RESEARCH]
+    containers: []
+    source_refs: [R020]
+  - id: EP-DERIBIT
+    name: Deribit API demo
+    components: [C-MARKET-DERIBIT]
+    containers: []
+    source_refs: [R021]
+  - id: EP-OFX-MODEL
+    name: OFX model demo
+    components: [C-OFX-MODEL]
+    containers: []
+    source_refs: [R022]
+  - id: EP-PROMPT-ONE
+    name: Prompt analysis demo 1
+    components: [C-PROMPT-ANALYSIS]
+    containers: []
+    source_refs: [R023]
+  - id: EP-PROMPT-TWO
+    name: Prompt analysis demo 2
+    components: [C-PROMPT-ANALYSIS]
+    containers: []
+    source_refs: [R024]
+  - id: EP-ECB-JOB
+    name: ECB FX job
+    components: [C-JOB-ECB, C-MARKET-ECB]
+    containers: [CT-RUNTIME]
+    source_refs: [R025]
+  - id: EP-NET-WORTH
+    name: Net-worth email job
+    components: [C-JOB-NET-WORTH]
+    containers: [CT-RUNTIME]
+    source_refs: [R026]
+  - id: EP-RUNTIME-IMPORTER
+    name: Importer standalone setup
+    components: [C-RUNTIME-IMPORTER]
+    containers: [CT-MONGODB]
+    source_refs: [R031]
+  - id: EP-TESTS
+    name: Test entrypoints
+    components: [C-RUNTIME-TESTS, C-MARKET-ECB]
+    containers: [CT-RUNTIME]
+    source_refs: [R027]
+  - id: EP-VSCODE-NOTEBOOK
+    name: VS Code notebook task
+    components: [C-NOTEBOOK-CONFIG]
+    containers: [CT-TERMINAL]
+    source_refs: [R028]
+  - id: EP-IMPORT-SCRIPTS
+    name: Direct execution or import of top-level examples
+    components:
+      - C-AI-MEETINGS
+      - C-AI-EXAMPLES
+      - C-GENERAL-EXAMPLE
+      - C-ASANA-EXAMPLE
+      - C-DYSON
+      - C-MARKET-ASX
+      - C-VAULT-SECRET-HELPER
+    containers: []
+    source_refs: [R029]
+
+containers:
+  - id: CT-RUNTIME
+    name: Python job runtime image
+    image: "micaprun:latest"
+    base_image: "python:3.13.2"
+    depends_on: []
+    connects_to: [CT-MONGODB]
+    components: [C-RUNTIME-RUNNER, C-RUNTIME-IMPORTER, C-LOGGING]
+    source_refs: [R032, R058]
+  - id: CT-TERMINAL
+    name: Jupyter terminal image
+    image: "micaprun_terminal:latest"
+    base_image: "python:3.13.2"
+    depends_on: []
+    components: [C-NOTEBOOK-CONFIG, C-RUNTIME-STARTUP]
+    source_refs: [R033]
+  - id: CT-KAFKA-CONNECT
+    name: Kafka Connect image build
+    image: "cp-kafka-connect-questdb"
+    base_image: "alpine:latest build stage; Confluent Kafka Connect runtime"
+    depends_on: []
+    components: []
+    source_refs: [R051]
+  - id: CT-POSTGRES
+    name: PostgreSQL
+    image: "postgres:13"
+    depends_on: []
+    components: []
+    source_refs: [R036]
+  - id: CT-VAULT
+    name: Vault
+    image: "hashicorp/vault"
+    depends_on: []
+    components: [C-VAULT-SETUP, C-VAULT-SECRET-HELPER]
+    source_refs: [R036]
+  - id: CT-REDIS
+    name: Redis
+    image: "redis:latest"
+    depends_on: []
+    components: []
+    source_refs: [R036]
+  - id: CT-AIRFLOW-WEBSERVER
+    name: Airflow webserver
+    image: "Airflow common image"
+    depends_on: [CT-POSTGRES, CT-REDIS, CT-AIRFLOW-INIT]
+    components: []
+    source_refs: [R036]
+  - id: CT-AIRFLOW-SCHEDULER
+    name: Airflow scheduler
+    image: "Airflow common image"
+    depends_on: [CT-POSTGRES, CT-REDIS, CT-AIRFLOW-INIT]
+    components: [C-AIRFLOW-DAG-CODE]
+    source_refs: [R036, R074]
+  - id: CT-AIRFLOW-WORKER
+    name: Airflow worker
+    image: "Airflow common image"
+    depends_on: [CT-POSTGRES, CT-REDIS, CT-AIRFLOW-INIT]
+    components: []
+    source_refs: [R036]
+  - id: CT-AIRFLOW-TRIGGERER
+    name: Airflow triggerer
+    image: "Airflow common image"
+    depends_on: [CT-POSTGRES, CT-REDIS, CT-AIRFLOW-INIT]
+    components: []
+    source_refs: [R036]
+  - id: CT-AIRFLOW-INIT
+    name: Airflow initialization
+    image: "Airflow common image"
+    depends_on: [CT-POSTGRES, CT-REDIS]
+    components: []
+    source_refs: [R037]
+  - id: CT-AIRFLOW-CLI
+    name: Airflow CLI
+    image: "Airflow common image"
+    depends_on: [CT-POSTGRES, CT-REDIS]
+    components: []
+    source_refs: [R037]
+  - id: CT-FLOWER
+    name: Flower
+    image: "Airflow common image"
+    depends_on: [CT-POSTGRES, CT-REDIS, CT-AIRFLOW-INIT]
+    components: []
+    source_refs: [R038]
+  - id: CT-GITSYNC
+    name: Git synchronization
+    image: "databurst/git-sync:latest"
+    depends_on: [CT-POSTGRES, CT-REDIS, CT-AIRFLOW-INIT]
+    components: [C-AIRFLOW-DAG-CODE]
+    source_refs: [R038, R074]
+  - id: CT-MONGODB
+    name: MongoDB
+    image: "mongo:latest"
+    depends_on: []
+    components: [C-RUNTIME-IMPORTER, C-PUBLISHER]
+    source_refs: [R038, R058]
+  - id: CT-MONGO-EXPRESS
+    name: Mongo Express
+    image: "mongo-express:latest"
+    depends_on: []
+    connects_to: [CT-MONGODB]
+    components: []
+    source_refs: [R038]
+  - id: CT-ZOOKEEPER
+    name: ZooKeeper
+    image: "confluentinc/cp-zookeeper:7.3.0"
+    depends_on: []
+    components: []
+    source_refs: [R039]
+  - id: CT-KAFKA-BROKER
+    name: Kafka broker
+    image: "confluentinc/cp-kafka:7.3.0"
+    depends_on: [CT-ZOOKEEPER]
+    components: []
+    source_refs: [R039]
+  - id: CT-KAFKA-CONNECT-SVC
+    name: Kafka Connect service
+    image: "cp-kafka-connect-questdb"
+    depends_on: [CT-KAFKA-BROKER, CT-ZOOKEEPER]
+    components: []
+    source_refs: [R039]
+  - id: CT-DOZZLE
+    name: Dozzle
+    image: "amir20/dozzle:latest"
+    depends_on: []
+    components: []
+    source_refs: [R039]
+  - id: CT-DOCKER-PROXY
+    name: Docker API proxy
+    image: "alpine/socat"
+    depends_on: []
+    components: []
+    source_refs: [R039]
+  - id: CT-QUESTDB
+    name: QuestDB
+    image: "questdb/questdb"
+    depends_on: []
+    components: []
+    source_refs: [R039]
+
+components:
+  - id: C-STACK
+    responsibility: Infrastructure shell lifecycle and container orchestration
+    dependencies: []
+    external_dependencies: [Docker, Docker Compose]
+    source_refs: [R113]
+  - id: C-VAULT-SETUP
+    responsibility: Configure Vault policies, users, KV engine, and environment uploads
+    dependencies: [CT-VAULT]
+    source_refs: [R114]
+  - id: C-RUNTIME-IMPORTER
+    responsibility: Resolve and execute Python modules from MongoDB
+    dependencies: [CT-MONGODB]
+    source_refs: [R088]
+  - id: C-RUNTIME-RUNNER
+    responsibility: Parse CLI arguments and dispatch a module main function
+    dependencies: [C-RUNTIME-IMPORTER, C-LOGGING]
+    source_refs: [R089]
+  - id: C-RUNTIME-STARTUP
+    responsibility: Register startup imports and configure logging
+    dependencies: [C-RUNTIME-IMPORTER, C-LOGGING]
+    source_refs: [R089]
+  - id: C-RUNTIME-TESTS
+    responsibility: Runtime importer and runner tests
+    dependencies: [C-RUNTIME-IMPORTER, C-RUNTIME-RUNNER]
+    source_refs: [R090]
+  - id: C-PUBLISHER
+    responsibility: Traverse Python source and upsert module content
+    dependencies: [CT-MONGODB, C-LOGGING]
+    source_refs: [R091]
+  - id: C-JOB-ECB
+    responsibility: ECB job entrypoint
+    dependencies: [C-MARKET-ECB]
+    source_refs: [R092]
+  - id: C-JOB-NET-WORTH
+    responsibility: Logger-only net-worth job entrypoint
+    dependencies: [C-LOGGING]
+    source_refs: [R092]
+  - id: C-LEGACY-ECB
+    responsibility: Legacy-named script that fetches ECB data
+    dependencies: [C-MARKET-ECB]
+    source_refs: [R092]
+  - id: C-MARKET-ECB
+    responsibility: ECB data client and live-service test
+    dependencies: []
+    external_dependencies: [ECB EXR service, sdmx, pandas]
+    source_refs: [R093]
+  - id: C-MARKET-DERIBIT
+    responsibility: Syntax-invalid Deribit API module
+    dependencies: []
+    external_dependencies: [Deribit API, requests, pandas]
+    source_refs: [R094]
+  - id: C-MARKET-ASX
+    responsibility: ASX-derived module with unresolved import-time call
+    dependencies: []
+    external_dependencies: [ASX endpoint]
+    source_refs: [R095]
+  - id: C-MARKET-RBA
+    responsibility: Syntax-invalid RBA market module
+    dependencies: []
+    external_dependencies: [RBA endpoint, requests]
+    source_refs: [R095]
+  - id: C-IBKR-CLIENT
+    responsibility: Client Portal Gateway lifecycle and broker REST client
+    dependencies: []
+    external_dependencies: [Interactive Brokers gateway and API]
+    source_refs: [R096]
+  - id: C-IBKR-POSITIONS
+    responsibility: Retrieve and write position reports
+    dependencies: []
+    external_dependencies: [Interactive Brokers API]
+    source_refs: [R096]
+  - id: C-IBKR-EXAMPLE
+    responsibility: Direct broker example entrypoint
+    dependencies: [C-IBKR-POSITIONS, C-LOGGING]
+    source_refs: [R096]
+  - id: C-OFX-CONVERTER
+    responsibility: Parse OFX transactions and build DataFrames
+    dependencies: []
+    external_dependencies: [ofxparse, pandas]
+    source_refs: [R097]
+  - id: C-OFX-MODEL
+    responsibility: Syntax-invalid OFX model declarations
+    dependencies: []
+    external_dependencies: [pandas]
+    source_refs: [R097]
+  - id: C-AI-MEETINGS
+    responsibility: Import-time meeting preparation crew workflow
+    dependencies: []
+    external_dependencies: [CrewAI, LangChain, AI provider]
+    source_refs: [R098]
+  - id: C-AI-TRIP
+    responsibility: Interactive trip-planning crew workflow
+    dependencies: [C-AI-RESEARCH]
+    external_dependencies: [CrewAI, LangChain, AI provider]
+    source_refs: [R099]
+  - id: C-AI-RESEARCH
+    responsibility: Reusable travel-task and travel-agent classes
+    dependencies: []
+    external_dependencies: [CrewAI, LangChain]
+    source_refs: [R099]
+  - id: C-AI-EXAMPLES
+    responsibility: Anthropic batch and website-scraping examples
+    dependencies: []
+    external_dependencies: [Anthropic API, CrewAI tools]
+    source_refs: [R100]
+  - id: C-GENERAL-EXAMPLE
+    responsibility: Arithmetic and logging example
+    dependencies: [C-LOGGING]
+    source_refs: [R100]
+  - id: C-ASANA-EXAMPLE
+    responsibility: Module-scope Asana API example
+    dependencies: [C-ASANA-DATA]
+    external_dependencies: [Asana API]
+    source_refs: [R101]
+  - id: C-ASANA-DATA
+    responsibility: Module-scope Asana client and user setup
+    dependencies: []
+    external_dependencies: [Asana API]
+    source_refs: [R101]
+  - id: C-DOCS-TYPES
+    responsibility: Duplicate document-type enum declarations
+    dependencies: []
+    source_refs: [R102]
+  - id: C-DOCS-MODELS
+    responsibility: Document model classes with empty generation methods
+    dependencies: []
+    source_refs: [R102]
+  - id: C-DYSON
+    responsibility: Module-scope local device discovery and output
+    dependencies: []
+    external_dependencies: [Dyson account and device libraries, local network]
+    source_refs: [R103]
+  - id: C-LOGGING
+    responsibility: Shared logging formatter and setup
+    dependencies: []
+    source_refs: [R104]
+  - id: C-PROMPT-ANALYSIS
+    responsibility: Prompt analysis methods and direct demos
+    dependencies: []
+    external_dependencies: [NumPy, pandas, scikit-learn, NLTK, optional ML packages]
+    source_refs: [R105]
+  - id: C-LANGUAGE
+    responsibility: Empty word-frequency module
+    dependencies: []
+    source_refs: [R106]
+  - id: C-NETWORK
+    responsibility: Host network discovery and subprocess scan
+    dependencies: []
+    external_dependencies: [Host network interfaces, operating-system commands]
+    source_refs: [R107]
+  - id: C-TEMPLATE
+    responsibility: Template exceptions and demo
+    dependencies: []
+    source_refs: [R108]
+  - id: C-VAULT-SECRET-HELPER
+    responsibility: Module-scope local Vault KV operations
+    dependencies: [CT-VAULT]
+    source_refs: [R109]
+  - id: C-PACKAGE-MARKERS
+    responsibility: 26 empty package initializer modules
+    dependencies: []
+    source_refs: [R111]
+  - id: C-NOTEBOOK-CONFIG
+    responsibility: Jupyter and IPython configuration
+    dependencies: []
+    external_dependencies: [Jupyter, IPython]
+    source_refs: [R110]
+  - id: C-REFERENCE-DATA
+    responsibility: Static market reference JSON assets
+    dependencies: []
+    source_refs: [R112]
+  - id: C-SERVICE-REGISTRY
+    responsibility: Empty account-management service registry
+    dependencies: []
+    source_refs: [R112]
+  - id: C-KAFKA-CONNECTOR-SPEC
+    responsibility: Static QuestDB sink connector specification
+    dependencies: []
+    external_dependencies: ["Kafka Connect and QuestDB, if externally registered"]
+    status: "Not mounted or registered by Compose"
+    source_refs: [R112]
+  - id: C-AIRFLOW-DAG-CODE
+    responsibility: External DAG gitlink with no populated content
+    dependencies: [CT-GITSYNC]
+    source_refs: [R112]
+
+flows:
+  - id: F-SERVICE-LIFECYCLE
+    entry_points: [EP-INFRA-START, EP-INFRA-STOP]
+    components: [C-STACK]
+    containers:
+      - CT-RUNTIME
+      - CT-TERMINAL
+      - CT-KAFKA-CONNECT
+      - CT-POSTGRES
+      - CT-VAULT
+      - CT-REDIS
+      - CT-AIRFLOW-WEBSERVER
+      - CT-AIRFLOW-SCHEDULER
+      - CT-AIRFLOW-WORKER
+      - CT-AIRFLOW-TRIGGERER
+      - CT-AIRFLOW-INIT
+      - CT-AIRFLOW-CLI
+      - CT-FLOWER
+      - CT-GITSYNC
+      - CT-MONGODB
+      - CT-MONGO-EXPRESS
+      - CT-ZOOKEEPER
+      - CT-KAFKA-BROKER
+      - CT-KAFKA-CONNECT-SVC
+      - CT-DOZZLE
+      - CT-DOCKER-PROXY
+      - CT-QUESTDB
+    source_refs: [R069, R070]
+  - id: F-JOB-EXECUTION
+    entry_points: [EP-SHELL-RUN, EP-CLI-RUNNER]
+    components: [C-RUNTIME-RUNNER, C-RUNTIME-IMPORTER]
+    containers: [CT-RUNTIME, CT-MONGODB]
+    source_refs: [R071, R072]
+  - id: F-CODEBASE-PUBLISH
+    entry_points: [EP-RELEASE-CODEBASE]
+    components: [C-PUBLISHER]
+    containers: [CT-MONGODB]
+    source_refs: [R073]
+  - id: F-AIRFLOW-GITSYNC
+    entry_points: [EP-COMPOSE-SERVICES]
+    components: [C-AIRFLOW-DAG-CODE]
+    containers: [CT-GITSYNC, CT-AIRFLOW-SCHEDULER, CT-AIRFLOW-WORKER]
+    source_refs: [R074]
+    status: "DAG-to-wrapper link UNKNOWN"
+  - id: F-VAULT-BOOTSTRAP
+    entry_points: [EP-VAULT-SETUP]
+    components: [C-VAULT-SETUP]
+    containers: [CT-VAULT]
+    source_refs: [R075]
+  - id: F-NOTEBOOK-SESSION
+    entry_points: [EP-VSCODE-NOTEBOOK, EP-IMAGE-TERMINAL]
+    components: [C-NOTEBOOK-CONFIG]
+    containers: [CT-TERMINAL]
+    source_refs: [R076]
+  - id: F-ECB-FX
+    entry_points: [EP-ECB-JOB]
+    components: [C-JOB-ECB, C-MARKET-ECB]
+    containers: [CT-RUNTIME]
+    source_refs: [R077]
+  - id: F-IBKR-POSITIONS
+    entry_points: [EP-IBKR-POSITIONS, EP-IBKR-EXAMPLE]
+    components: [C-IBKR-POSITIONS, C-IBKR-CLIENT, C-IBKR-EXAMPLE]
+    containers: []
+    source_refs: [R078]
+  - id: F-OFX-CONVERSION
+    entry_points: [EP-OFX-CONVERT, EP-OFX-MODEL]
+    components: [C-OFX-CONVERTER, C-OFX-MODEL]
+    containers: []
+    source_refs: [R079]
+  - id: F-AI-MEETINGS
+    entry_points: [EP-IMPORT-SCRIPTS]
+    components: [C-AI-MEETINGS]
+    containers: []
+    source_refs: [R080]
+  - id: F-AI-TRIP
+    entry_points: [EP-TRIP-TEAM]
+    components: [C-AI-TRIP, C-AI-RESEARCH]
+    containers: []
+    source_refs: [R081]
+  - id: F-ASANA
+    entry_points: [EP-IMPORT-SCRIPTS]
+    components: [C-ASANA-EXAMPLE, C-ASANA-DATA]
+    containers: []
+    source_refs: [R082]
+  - id: F-DYSON-DISCOVERY
+    entry_points: [EP-IMPORT-SCRIPTS]
+    components: [C-DYSON]
+    containers: []
+    source_refs: [R083]
+  - id: F-KAFKA-QUESTDB
+    entry_points: [EP-COMPOSE-SERVICES]
+    components: [C-KAFKA-CONNECTOR-SPEC]
+    containers: [CT-KAFKA-CONNECT, CT-KAFKA-BROKER, CT-ZOOKEEPER, CT-KAFKA-CONNECT-SVC, CT-QUESTDB]
+    source_refs: [R084]
+    status: "Connector registration and producer path UNKNOWN"
+  - id: F-BROKEN-MODULES
+    entry_points: [EP-DERIBIT, EP-OFX-MODEL, EP-IMPORT-SCRIPTS]
+    components: [C-MARKET-DERIBIT, C-MARKET-RBA, C-OFX-MODEL, C-MARKET-ASX]
+    containers: []
+    source_refs: [R085]
+  - id: F-NET-WORTH-ENTRY
+    entry_points: [EP-NET-WORTH]
+    components: [C-JOB-NET-WORTH, C-RUNTIME-RUNNER]
+    containers: [CT-RUNTIME]
+    source_refs: [R086]
+  - id: F-IP-SCAN
+    entry_points: [EP-IP-SCAN]
+    components: [C-NETWORK]
+    containers: []
+    source_refs: [R087]
+  - id: F-IMPORT-TIME-EXAMPLES
+    entry_points: [EP-IMPORT-SCRIPTS]
+    components: [C-AI-EXAMPLES, C-GENERAL-EXAMPLE]
+    containers: []
+    source_refs: [R087]
