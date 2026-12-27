@@ -43,14 +43,14 @@ The Compose file also sets these service-level variables directly. Values are om
 | Kafka Connect | `CONNECT_BOOTSTRAP_SERVERS`, `CONNECT_REST_ADVERTISED_HOST_NAME`, `CONNECT_REST_PORT`, `CONNECT_GROUP_ID`, `CONNECT_CONFIG_STORAGE_TOPIC`, `CONNECT_CONFIG_STORAGE_REPLICATION_FACTOR`, `CONNECT_OFFSET_FLUSH_INTERVAL_MS`, `CONNECT_OFFSET_STORAGE_TOPIC`, `CONNECT_OFFSET_STORAGE_REPLICATION_FACTOR`, `CONNECT_STATUS_STORAGE_TOPIC`, `CONNECT_STATUS_STORAGE_REPLICATION_FACTOR`, `CONNECT_KEY_CONVERTER`, `CONNECT_VALUE_CONVERTER` [R055] |
 | QuestDB | `QDB_LOG_W_STDOUT_LEVEL`, `QDB_LOG_W_FILE_LEVEL`, `QDB_LOG_W_HTTP_MIN_LEVEL`, `QDB_SHARED_WORKER_COUNT`, `QDB_PG_USER`, `QDB_PG_PASSWORD`, `QDB_TELEMETRY_ENABLED` [R055] |
 
-**INFERRED** from Compose interpolation: the shell environment takes precedence over dotenv values; `${NAME:-default}` uses its fallback when the value is unset or empty. Python Vault setup calls `load_dotenv()` before `os.getenv`; non-override behavior is **INFERRED** from calling it without an override option. Other modules or libraries may load configuration independently; no repository-wide configuration resolver exists. [R054-R057]
+**INFERRED** from Compose interpolation: the shell environment takes precedence over dotenv values; `${NAME:-default}` uses its fallback when the value is unset or empty. Python Vault setup calls `load_dotenv()` before `os.getenv`; non-override behavior is **INFERRED** from calling it without an override option. Other modules or libraries may load configuration independently; no repository-wide configuration resolver exists. [R054, R055, R056, R057]
 
 ## Configuration files and defaults
 
 | File or source | Purpose |
 |---|---|
 | Project manifest and lockfile | The `requires-python` value is the literal `3.13.2`; its intended range is **UNKNOWN**. The manifest declares core dependencies, an optional AI group restricted to Python `<3.13`, and a dev group. Both Python images install without AI; the terminal image also installs dev dependencies. [R059] |
-| Compose YAML and its adjacent dotenv file | Local Airflow, infrastructure, service, port, volume, and interpolated configuration. [R054-R056] |
+| Compose YAML and its adjacent dotenv file | Local Airflow, infrastructure, service, port, volume, and interpolated configuration. [R054, R055, R056] |
 | Vault setup script | Loads dotenv values, configures Vault endpoint/token, policies, user-password names, and the secrets upload behavior. [R057] |
 | Meetings dotenv file | Contains AI-related secret names; values are intentionally excluded from this record. [R056, R064] |
 | Jupyter/IPython configuration | Notebook and kernel UI, startup, and logging settings; the terminal image copies these files into its image. [R053, R062] |

@@ -42,15 +42,15 @@ The runtime shell passes `--privileged` to the job container. It does not mount 
 | CT-DOCKER-PROXY | Docker API proxy | `alpine/socat` | Host 2376 to container 2375; exposes host Docker socket over TCP |
 | CT-QUESTDB | QuestDB | `questdb/questdb` | Host 9000, 9009, 8812, 9003; local QuestDB data directory |
 
-Airflow services inherit common volumes for DAGs, logs, config, plugins, `/tmp`, and the host Docker socket; they also inherit a user mapping based on `AIRFLOW_UID` and `AIRFLOW_GID`. The initialization container overrides this to root. Postgres, Redis, Airflow services, Flower, git synchronization, MongoDB, Kafka services, Dozzle, the Docker proxy, and QuestDB share the external `micapnetwork`; Compose does not create it. [R035-R039]
+Airflow services inherit common volumes for DAGs, logs, config, plugins, `/tmp`, and the host Docker socket; they also inherit a user mapping based on `AIRFLOW_UID` and `AIRFLOW_GID`. The initialization container overrides this to root. Postgres, Redis, Airflow services, Flower, git synchronization, MongoDB, Kafka services, Dozzle, the Docker proxy, and QuestDB share the external `micapnetwork`; Compose does not create it. [R035, R036, R037, R038, R039]
 
 ## Network, lifecycle, and limits
 
 - The start script builds both Python images, creates `micapnetwork` if missing, then starts Compose in detached mode. The stop script runs Compose `down`; it does not request removal of named volumes. [R034]
 - The Compose network is an externally managed bridge. The runtime wrapper joins it; VS Code's dev-container instead requests host networking, while its task-based Jupyter container joins `micapnetwork`. [R034, R050]
-- Health checks are defined for PostgreSQL, Redis, Airflow webserver, scheduler, worker, triggerer, and Flower. The Airflow services depend on healthy Redis/PostgreSQL and successful Airflow initialization. Some services have `restart: always`; this is not configured uniformly. [R036-R039]
-- No explicit per-service CPU or memory limits are defined. The Airflow init command checks host memory, CPU, and free disk and prints warnings; it does not enforce those limits. [R037-R039]
-- Compose publishes the ports listed above on host interfaces without an explicit bind-address restriction. Service-to-service ports not published on the host remain available on the Compose network. [R036-R039]
+- Health checks are defined for PostgreSQL, Redis, Airflow webserver, scheduler, worker, triggerer, and Flower. The Airflow services depend on healthy Redis/PostgreSQL and successful Airflow initialization. Some services have `restart: always`; this is not configured uniformly. [R036, R037, R038, R039]
+- No explicit per-service CPU or memory limits are defined. The Airflow init command checks host memory, CPU, and free disk and prints warnings; it does not enforce those limits. [R037, R038, R039]
+- Compose publishes the ports listed above on host interfaces without an explicit bind-address restriction. Service-to-service ports not published on the host remain available on the Compose network. [R036, R037, R038, R039]
 - The runtime Dockerfiles do not declare a non-root user. The job wrapper requests privileged mode. Airflow uses the configured UID/GID, initialization runs as root, and Vault adds `IPC_LOCK`. [R032-R035, R037]
 
 ## References
