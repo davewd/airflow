@@ -45,7 +45,7 @@ related_documents:
 | ID | File | Lines | Symbol | What it shows |
 |---|---|---:|---|---|
 | R006 | `source/micap_runtime/runner.py` | 19-80 | `main`, `__main__` | Runner CLI arguments, runtime module import and main dispatch |
-| R007 | `micap_infra/environment_runtime/micap_run.sh` | 1-70 | argument parser and `docker run` | Shell argument handling and privileged runtime-container invocation |
+| R007 | `micap_infra/environment_runtime/micap_run.sh` | 1-65 | argument parser and `docker run` | Shell argument handling and privileged runtime-container invocation |
 | R008 | `micap_infra/environment_runtime/build_infra.sh` | 1-2 | `docker build` | Build commands for runtime and terminal images |
 | R009 | `micap_infra/start_all_services.sh`; `micap_infra/stop_all_services.sh` | 1-21; 1-5 | start/stop scripts | Build/network/start and Compose teardown behavior |
 | R010 | `micap_infra/environment_runtime/Dockerfile`; `micap_infra/environment_runtime/Dockerfile_terminal` | 1-35; 1-39 | `ENTRYPOINT` | Runtime and notebook image build/runtime commands |
