@@ -68,7 +68,7 @@ The Vault setup script uploads all process environment variables other than thos
 | Airflow metadata and queue | PostgreSQL and Redis services are configured through Airflow environment keys in Compose. Credentials are embedded in the YAML and are not repeated here. [R054] |
 | GitHub | Git synchronization pulls a configured remote using an SSH-key mount and configured branch/interval. The DAG repository contents are unavailable in this checkout. [R055] |
 | Kafka and QuestDB | Kafka broker/ZooKeeper/Kafka Connect services are configured in Compose; QuestDB publishes HTTP, line-protocol, PostgreSQL, and health ports and consumes the lower-case `username`/`password` variables. [R055, R056] |
-| ECB, ASX, Deribit, Interactive Brokers | Python modules make HTTP requests to public data endpoints or broker endpoints; Interactive Brokers code also refers to a local Client Portal Gateway. Credentials and account configuration are not uniformly described by a repository-level resolver. [R063] |
+| ECB, Deribit, Interactive Brokers | ECB and Deribit modules contain external-service calls; Interactive Brokers code targets broker endpoints and a local Client Portal Gateway. The ASX-derived fetch module calls a name not defined in the module at import, and a separate RBA-market module has a Python syntax error, so runnable ASX/RBA behavior is not established. Credentials and account configuration are not uniformly described by a repository-level resolver. [R063, R067] |
 | AI providers/tools | Optional CrewAI/LangChain/OpenAI dependencies and the meetings dotenv file provide AI-related configuration. Docker images omit the optional AI group. [R059, R064] |
 | Email delivery | **UNKNOWN**: the net-worth job's current `main` only logs that it started; no active mail configuration or delivery call is evidenced there. [R066] |
 
@@ -91,3 +91,4 @@ The Vault setup script uploads all process environment variables other than thos
 | R064 | `source/lib/ai/meetings/main.py`; `source/lib/ai/meetings/agents.py`; `source/lib/ai/meetings/tasks.py` | 1-55; 1-68; 1-86 | dotenv and AI agent setup | Meetings startup loads dotenv and invokes configured AI/agent code |
 | R065 | `micap_infra/environment_services/docker-compose.yaml` | 23-29; 49-53 | `AIRFLOW_IMAGE_NAME` comment and interpolation | The documented image default and actual interpolation default differ |
 | R066 | `source/jobs/reports/net_worth/email_current_net_worth.py` | 15-20 | `main` | Current entrypoint only logs job start; no mail call |
+| R067 | `source/lib/market_data/rba/ir_fut.py`; `source/lib/derived_data/asx/get_rate_tracker.py` | 1-22; 1-12 | malformed Python module and top-level `fetch` call | RBA file has a syntax error; ASX-derived file invokes a name not defined in the module |
