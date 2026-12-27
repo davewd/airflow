@@ -30,7 +30,7 @@ related_documents:
 | EP-IBKR-EXAMPLE | Broker example script | Operator invoking the file directly | Broker API/client configuration | Example positions output | Calls the broker client; network and broker state may be accessed [R019] | moderate — delegates work to a network client [R019] |
 | EP-TRIP-TEAM | AI trip-planning script | Operator invoking the file directly | AI provider configuration and prompt/task inputs | Generated trip-planning result | Calls AI-agent framework/provider code [R020] | complex — interactive prompts invoke a multi-agent workflow [R020] |
 | EP-DERIBIT | Deribit API demo | Operator invoking the file directly | API parameters and remote service response | Market-data result/output | Makes HTTP requests to the external Deribit API; two main guards exist in the module [R021] | moderate — performs external HTTP calls and has duplicate main guards [R021] |
-| EP-OFX-MODEL | OFX model demo | Operator invoking the file directly | Script-defined sample input | Printed/model output | Runs model demonstration code [R022] | simple — local model demonstration [R022] |
+| EP-OFX-MODEL | OFX model demo | Operator invoking the file directly | Script-defined sample input | No runtime output | The module has a main guard but fails Python parsing due to an unterminated string, so its entrypoint cannot execute [R022] | simple — parsing fails before any model code runs [R022] |
 | EP-PROMPT-ONE | Prompt-analysis demo 1 | Operator invoking the file directly | Prompt-analysis input and AI configuration | Analysis output | Invokes prompt-analysis logic and its configured external dependencies [R023] | moderate — combines local parsing and external model configuration [R023] |
 | EP-PROMPT-TWO | Prompt-analysis demo 2 | Operator invoking the file directly | Prompt-analysis input and AI configuration | Analysis output | Invokes advanced prompt-analysis logic and its configured external dependencies [R024] | moderate — combines analysis logic and external model configuration [R024] |
 | EP-ECB-JOB | ECB FX job | Airflow/runtime runner or direct Python invocation | Runner arguments; ECB service response | Printed FX data and logs | Performs external ECB data access; no persistence is shown in this entrypoint [R025] | moderate — requests and processes external time-series data [R025] |
@@ -60,7 +60,7 @@ related_documents:
 | R019 | `source/examples/ibkr/example_positions.py` | 1-19 | `main`, `__main__` | Broker example entrypoint |
 | R020 | `source/lib/ai/trip_team/main.py` | 1-72 | `__main__` | Trip-team script entrypoint |
 | R021 | `source/lib/market_data/crypto/derebit/api.py` | 1-155 | `main`, `__main__` | Deribit API calls and duplicate main guards |
-| R022 | `source/lib/ofx/models.py` | 1-78 | `__main__` | OFX model demo entrypoint |
+| R022 | `source/lib/ofx/models.py` | 1-78 | `__main__` | Contains a main guard but has an unterminated string literal at the end, preventing import or execution |
 | R023 | `source/lib/prompt/prompt_analysis_1.py` | 1-299 | `main`, `__main__` | Prompt-analysis demo entrypoint |
 | R024 | `source/lib/prompt/prompt_analysis_2.py` | 1-327 | `main`, `__main__` | Advanced prompt-analysis demo entrypoint |
 | R025 | `source/jobs/market_data/ecb/fx_api.py` | 1-19 | `main`, `__main__` | ECB job entrypoint |
